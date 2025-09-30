@@ -1,0 +1,763 @@
+/* css/style.css */
+
+/* Reset / base styles */
+body, html {
+  margin: 0;
+  padding:  0;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Container wrappers */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header / nav bar */
+.navbar-brand {
+  font-weight: 600;
+  color: #007bff !important;
+}
+
+nav .nav-link {
+  color: #555 !important;
+}
+
+nav .nav-link:hover {
+  color: #007bff !important;
+}
+
+/* Form styling */
+.card {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  border: none;
+}
+
+.card-header {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+.btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #004085;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Table styling */
+.table thead {
+  background-color: #007bff;
+  color: white;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f2f2f2;
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .container {
+    padding: 10px;
+  }
+}
+// js/script.js
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Example: toggle mobile menu (if custom)
+  const btn = document.getElementById('menuToggle');
+  const nav = document.getElementById('navbarNav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+  }
+  
+  // Example: simple client‐side form validation
+  const forms = document.querySelectorAll('form.needs-validation');
+  Array.prototype.slice.call(forms).forEach(function(form) {
+    form.addEventListener('submit', function(event) {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pay & Park — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand" href="#">Pay & Park</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" id="menuToggle">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="text-center">
+      <h1>Welcome to Pay & Park</h1>
+      <p class="lead">Easily book parking slots, pay, and manage your bookings.</p>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </div>
+
+  <footer class="footer mt-auto">
+    <div class="container">
+      <p>© 2025 Pay & Park. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Pay & Park</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card w-100" style="max-width: 400px;">
+      <div class="card-header">
+        <h3 class="mb-0">User Login</h3>
+      </div>
+      <div class="card-body">
+        <form class="needs-validation" novalidate action="php/auth.php" method="post">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" name="email" required />
+            <div class="invalid-feedback">Please enter your email.</div>
+          </div>
+          <div class="mb-3">
+            <label for="pwd" class="form-label">Password</label>
+            <input type="password" class="form-control" id="pwd" name="password" required />
+            <div class="invalid-feedback">Please enter your password.</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+      </div>
+      <div class="card-footer text-center">
+        <small>Don't have an account? <a href="register.html">Register here</a></small>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register — Pay & Park</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card w-100" style="max-width: 400px;">
+      <div class="card-header">
+        <h3 class="mb-0">User Registration</h3>
+      </div>
+      <div class="card-body">
+        <form class="needs-validation" novalidate action="php/auth.php" method="post">
+          <div class="mb-3">
+            <label for="uname" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="uname" name="full_name" required />
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label for="uemail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="uemail" name="email" required />
+            <div class="invalid-feedback">Enter a valid email.</div>
+          </div>
+          <div class="mb-3">
+            <label for="upwd" class="form-label">Password</label>
+            <input type="password" class="form-control" id="upwd" name="password" required />
+            <div class="invalid-feedback">Please choose a password.</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+      </div>
+      <div class="card-footer text-center">
+        <small>Already have an account? <a href="login.html">Login here</a></small>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+<?php
+require_once __DIR__ . '/php/auth.php'; 
+// You should have a function to check if user is logged in, else redirect to login
+if (!is_user_logged_in()) {
+    header("Location: login.html");
+    exit;
+}
+$user = get_logged_in_user();  // you define this in auth.php
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Dashboard — Pay & Park</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand" href="#">Pay & Park</a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="book_parking.php">Book Slot</a></li>
+          <li class="nav-item"><a class="nav-link" href="my_booking.php">My Bookings</a></li>
+          <li class="nav-item"><a class="nav-link" href="php/auth.php?logout=1">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <h2>Welcome, <?= htmlspecialchars($user['full_name']) ?></h2>
+    <p>Use the navigation above to manage your parking bookings.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+require_once __DIR__ . '/php/auth.php';
+if (!is_user_logged_in()) {
+  header("Location: login.html");
+  exit;
+}
+$user = get_logged_in_user();
+// Here you should fetch available slots from database
+// For demo, assume $slots = [...]
+$slots = [
+  ['id'=>1, 'name'=>'Slot A', 'price'=>50],
+  ['id'=>2, 'name'=>'Slot B', 'price'=>75],
+  ['id'=>3, 'name'=>'Slot C', 'price'=>100],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Parking Slot</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="dashboard.php">Pay & Park</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="my_booking.php">My Bookings</a></li>
+        <li class="nav-item"><a class="nav-link" href="php/auth.php?logout=1">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="card">
+    <div class="card-header"><h4>Choose a Parking Slot</h4></div>
+    <div class="card-body">
+      <form action="php/book_slot.php" method="post">
+        <div class="row g-3">
+          <?php foreach ($slots as $slot): ?>
+            <div class="col-md-4">
+              <div class="form-check card p-3">
+                <input class="form-check-input" type="radio" name="slot_id" id="slot<?= $slot['id'] ?>" value="<?= $slot['id'] ?>" required>
+                <label class="form-check-label" for="slot<?= $slot['id'] ?>">
+                  <?= htmlspecialchars($slot['name']) ?> — ₹<?= number_format($slot['price'],2) ?>
+                </label>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Book & Pay</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+require_once __DIR__ . '/php/auth.php';
+if (!is_user_logged_in()) {
+  header("Location: login.html");
+  exit;
+}
+$user = get_logged_in_user();
+// Fetch user bookings from DB. Demo:
+$bookings = [
+  ['slot'=>'Slot A', 'date'=>'2025-09-30', 'status'=>'Confirmed', 'amount'=>50],
+  ['slot'=>'Slot B', 'date'=>'2025-10-01', 'status'=>'Pending', 'amount'=>75],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Bookings</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="dashboard.php">Pay & Park</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="book_parking.php">Book Slot</a></li>
+        <li class="nav-item"><a class="nav-link" href="php/auth.php?logout=1">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h3>My Bookings</h3>
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Slot</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Amount (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php foreach ($bookings as $b): ?>
+      <tr>
+        <td><?= htmlspecialchars($b['slot']) ?></td>
+        <td><?= htmlspecialchars($b['date']) ?></td>
+        <td><?= htmlspecialchars($b['status']) ?></td>
+        <td><?= number_format($b['amount'],2) ?></td>
+      </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login — Pay & Park</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container d-flex justify-content-center align-items-center" style="min-height:100vh;">
+    <div class="card w-100" style="max-width: 400px;">
+      <div class="card-header bg-dark text-white">
+        <h3 class="mb-0">Admin Login</h3>
+      </div>
+      <div class="card-body">
+        <form class="needs-validation" novalidate action="dashboard.php" method="post">
+          <div class="mb-3">
+            <label for="adminuser" class="form-label">Username</label>
+            <input type="text" class="form-control" id="adminuser" name="username" required>
+            <div class="invalid-feedback">Enter username</div>
+          </div>
+          <div class="mb-3">
+            <label for="adminpwd" class="form-label">Password</label>
+            <input type="password" class="form-control" id="adminpwd" name="password" required>
+            <div class="invalid-feedback">Enter password</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+// Admin auth check
+// require_once '../php/admin_auth.php';
+// if (!is_admin_logged_in()) redirect to admin/login.php
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — Pay & Park</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="dashboard.php">Admin Panel</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="manage_user.php">Manage Users</a></li>
+          <li class="nav-item"><a class="nav-link" href="manage_slots.php">Manage Slots</a></li>
+          <li class="nav-item"><a class="nav-link" href="report.php">Reports</a></li>
+          <li class="nav-item"><a class="nav-link" href="../php/auth.php?logout=1">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <h2>Welcome, Admin</h2>
+    <p>Use the side nav / top nav to manage the system.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+// Load user list from DB
+$users = [
+  ['id'=>1, 'name'=>'Alice', 'email'=>'alice@example.com'],
+  ['id'=>2, 'name'=>'Bob', 'email'=>'bob@example.com'],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Users</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<?php include 'navbar.php'; ?>
+<div class="container mt-5">
+  <h3>Users</h3>
+  <table class="table table-striped mt-3">
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+    <tbody>
+      <?php foreach ($users as $u): ?>
+      <tr>
+        <td><?= $u['id'] ?></td>
+        <td><?= htmlspecialchars($u['name']) ?></td>
+        <td><?= htmlspecialchars($u['email']) ?></td>
+        <td>
+          <a href="manage_user.php?delete=<?= $u['id'] ?>" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+// Load slots list
+$slots = [
+  ['id'=>1, 'name'=>'Slot A', 'price'=>50],
+  ['id'=>2, 'name'=>'Slot B', 'price'=>75],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Slots</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<?php include 'navbar.php'; ?>
+<div class="container mt-5">
+  <h3>Parking Slots</h3>
+  <table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Action</th></tr></thead>
+    <tbody>
+      <?php foreach($slots as $s): ?>
+      <tr>
+        <td><?= $s['id'] ?></td>
+        <td><?= htmlspecialchars($s['name']) ?></td>
+        <td>₹<?= number_format($s['price'],2) ?></td>
+        <td>
+          <a href="manage_slots.php?edit=<?= $s['id'] ?>" class="btn btn-sm btn-info">Edit</a>
+          <a href="manage_slots.php?delete=<?= $s['id'] ?>" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+  <a href="manage_slots.php?action=add" class="btn btn-primary">Add New Slot</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+// Generate some report data
+$reports = [
+  ['date'=>'2025-09-30', 'total_bookings'=>5, 'total_revenue'=>500],
+  ['date'=>'2025-10-01', 'total_bookings'=>3, 'total_revenue'=>300],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<?php include 'navbar.php'; ?>
+<div class="container mt-5">
+  <h3>Daily Reports</h3>
+  <table class="table table-striped">
+    <thead><tr><th>Date</th><th>#Bookings</th><th>Revenue (₹)</th></tr></thead>
+    <tbody>
+      <?php foreach($reports as $r): ?>
+      <tr>
+        <td><?= htmlspecialchars($r['date']) ?></td>
+        <td><?= $r['total_bookings'] ?></td>
+        <td>₹<?= number_format($r['total_revenue'],2) ?></td>
+      </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+// Generate some report data
+$reports = [
+  ['date'=>'2025-09-30', 'total_bookings'=>5, 'total_revenue'=>500],
+  ['date'=>'2025-10-01', 'total_bookings'=>3, 'total_revenue'=>300],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports</title>
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<?php include 'navbar.php'; ?>
+<div class="container mt-5">
+  <h3>Daily Reports</h3>
+  <table class="table table-striped">
+    <thead><tr><th>Date</th><th>#Bookings</th><th>Revenue (₹)</th></tr></thead>
+    <tbody>
+      <?php foreach($reports as $r): ?>
+      <tr>
+        <td><?= htmlspecialchars($r['date']) ?></td>
+        <td><?= $r['total_bookings'] ?></td>
+        <td>₹<?= number_format($r['total_revenue'],2) ?></td>
+      </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
+<?php
+$host = 'localhost';
+$db   = 'pay_and_park';
+$user = 'root';
+$pass = '';
+$charset = 'utf8mb4';
+
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+$options = [
+  PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+  PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+];
+try {
+  $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+  throw new \PDOException($e->getMessage(), (int)$e->getCode());
+}
+<?php
+session_start();
+require_once 'db.php';
+
+// Check login status
+function is_user_logged_in() {
+  return isset($_SESSION['user_id']);
+}
+
+function get_logged_in_user() {
+  global $pdo;
+  if (!is_user_logged_in()) return null;
+  $stmt = $pdo->prepare("SELECT id, full_name, email FROM users WHERE id = ?");
+  $stmt->execute([$_SESSION['user_id']]);
+  return $stmt->fetch();
+}
+
+// Login or register logic
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  if (isset($_POST['email']) && isset($_POST['password'])) {
+    // login flow
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->execute([$_POST['email']]);
+    $user = $stmt->fetch();
+    if ($user && password_verify($_POST['password'], $user['password_hash'])) {
+      $_SESSION['user_id'] = $user['id'];
+      header("Location: ../dashboard.php");
+      exit;
+    } else {
+      // invalid login
+      echo "Invalid credentials";
+      exit;
+    }
+  }
+  if (isset($_POST['full_name'])) {
+    // registration flow
+    $full = $_POST['full_name'];
+    $email = $_POST['email'];
+    $pwd = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $stmt = $pdo->prepare("INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)");
+    $stmt->execute([$full, $email, $pwd]);
+    // auto login
+    $id = $pdo->lastInsertId();
+    $_SESSION['user_id'] = $id;
+    header("Location: ../dashboard.php");
+    exit;
+  }
+}
+
+// Logout
+if (isset($_GET['logout'])) {
+  session_destroy();
+  header("Location: ../index.html");
+  exit;
+}
+<?php
+require_once 'auth.php';
+if (!is_user_logged_in()) {
+  header("Location: ../login.html");
+  exit;
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $slot_id = $_POST['slot_id'];
+  $user = get_logged_in_user();
+  // Insert booking into DB, set status, payment etc.
+  $stmt = $pdo->prepare("INSERT INTO bookings (user_id, slot_id, status, amount, booking_date) VALUES (?, ?, ?, ?, NOW())");
+  // For demo, hardcode amount = 100
+  $amount = 100;
+  $stmt->execute([$user['id'], $slot_id, 'pending', $amount]);
+  // Maybe redirect to payment page
+  header("Location: ../dashboard.php");
+  exit;
+}
+<?php
+require_once 'auth.php';
+// Admin only
+// Update booking status, e.g. from pending to confirmed or cancelled
+if (isset($_GET['booking_id']) && isset($_GET['status'])) {
+  $booking_id = $_GET['booking_id'];
+  $status = $_GET['status'];
+  $stmt = $pdo->prepare("UPDATE bookings SET status = ? WHERE id = ?");
+  $stmt->execute([$status, $booking_id]);
+}
+header("Location: ../admin/dashboard.php");
+exit;
+<?php
+require_once 'auth.php';
+if (!is_user_logged_in()) {
+  header("Location: ../login.html");
+  exit;
+}
+// handle payment gateway callback here
+// update booking status to confirmed on success
+-- spl/schema.sql
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE slots (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  slot_id INT NOT NULL,
+  status VARCHAR(50) NOT NULL,
+  amount DECIMAL(10,2),
+  booking_date DATETIME,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (slot_id) REFERENCES slots(id) ON DELETE CASCADE
+);
